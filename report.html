@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hindalco Project Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        /* Top Print Button Bar */
+        .top-bar {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .btn-pdf {
+            background-color: #b91c1c;
+            color: #ffffff;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Standard A4 Page Setup */
+        .page {
+            width: 210mm;
+            height: 297mm;
+            background: #ffffff;
+            padding: 45px 55px;
+            margin: 0 auto 30px auto;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            border: 1px solid #ccc;
+            page-break-after: always; 
+        }
+
+        /* Cover Page Styling */
+        .company-logo {
+            max-width: 280px;
+            height: auto;
+        }
+
+        .sub-header h2 {
+            font-size: 26px;
+            font-weight: bold;
+            color: #1a1a1a;
+        }
+
+        .sub-header h3 {
+            font-size: 20px;
+            color: #444;
+            margin-top: 5px;
+        }
+
+        .year-tag {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .title-box {
+            text-align: center;
+            margin: 40px 0;
+            padding: 20px 10px;
+            border-top: 2px solid #888;
+            border-bottom: 2px solid #888;
+        }
+
+        .title-box h1 {
+            font-size: 26px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.4;
+        }
+
+        .submission-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .sub-box {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .sub-box strong {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 5px;
+            text-decoration: underline;
+        }
+
+        /* Headings Styling */
+        .section-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: underline;
+        }
+
+        .content-text {
+            font-size: 16px;
+            line-height: 1.8;
+            text-align: justify;
+            color: #1a1a1a;
+        }
+
+        .content-text p {
+            margin-bottom: 20px;
+        }
+
+        .content-text ul {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        .content-text li {
+            margin-bottom: 20px;
+        }
+
+        /* Index Table Styling */
+        .index-box {
+            border: 2px solid #000;
+            padding: 10px;
+            margin-top: 20px;
+        }
+
+        .index-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .index-table th, .index-table td {
+            border: 1px solid #000;
+            padding: 12px 15px;
+            font-size: 15px;
+            color: #000;
+        }
+
+        .index-table th {
+            background-color: #f9f9f9;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .index-table td.sno {
+            text-align: center;
+            width: 12%;
+            font-weight: bold;
+        }
+
+        .index-table td.page-no {
+            text-align: center;
+            width: 20%;
+            font-weight: bold;
+        }
+
+        .index-table td.title {
+            width: 68%;
+            font-size: 15px;
+        }
+
+        /* Screenshot Page Styling */
+        .screenshot-block {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .screenshot-block img {
+            max-width: 100%;
+            max-height: 92mm;
+            width: auto;
+            height: auto;
+            border: 1px solid #999;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            object-fit: contain;
+        }
+
+        .screenshot-caption {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 8px;
+        }
+
+        .page-footer {
+            text-align: center;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        /* Print Settings for Crisp A4 PDF */
+        @media print {
+            @page {
+                size: A4;
+                margin: 0;
+            }
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .top-bar {
+                display: none;
+            }
+            .page {
+                box-shadow: none;
+                border: none;
+                margin: 0;
+                width: 210mm;
+                height: 297mm;
+                padding: 45px 55px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Print Button -->
+    <div class="top-bar">
+        <button class="btn-pdf" onclick="window.print()">📥 Download Full Report PDF</button>
+    </div>
+
+    <!-- ================= PAGE 1: COVER PAGE ================= -->
+    <div class="page">
+        <div style="text-align: center; margin-top: 20px;">
+            <img src="hindalco.jpg" alt="Hindalco Logo" class="company-logo">
+        </div>
+
+        <div class="sub-header" style="text-align: center;">
+            <h2>Hindalco Summer Training Project</h2>
+            <h3>Project Report</h3>
+            <div class="year-tag">2026</div>
+        </div>
+
+        <div class="title-box">
+            <h1>HINDALCO INTERNAL HELPDESK & ISSUE REPORTING PORTAL</h1>
+        </div>
+
+        <div class="submission-section">
+            <div class="sub-box">
+                <strong>Supervised By:</strong>
+                Mr. Mukul Srivastava<br>
+                Industry Mentor / Guide<br>
+                Hindalco Industries Ltd.
+            </div>
+
+            <div class="sub-box" style="text-align: right;">
+                <strong>Submitted By:</strong>
+                Sharwan Kumar<br>
+                Computer Science & Engg.<br>
+                Govt. Polytechnic, BKT Lucknow
+            </div>
+        </div>
+
+        <div class="page-footer">1 | Page</div>
+    </div>
+
+    <!-- ================= PAGE 2: ABSTRACT ================= -->
+    <div class="page">
+        <div>
+            <div class="section-title">ABSTRACT</div>
+
+            <div class="content-text">
+                <p>
+                    The Hindalco Internal Helpdesk & Issue Reporting Portal is a manual web-based management system designed to log, track, and resolve internal operational issues across key departments such as IT, Electrical, Mechanical, and Infrastructure. It calculates request status updates and provides a structured workflow for assessing issue resolution efficiency.
+                </p>
+
+                <p>
+                    A standard form processing and routing workflow is structured to organize equipment faults and maintenance requests. The system replaces fragmented manual logs and email threads with a clean interface, helping support personnel evaluate pending and resolved tasks systematically.
+                </p>
+
+                <p>
+                    Built using standard web development languages including HTML, CSS, and JavaScript, the portal features dynamic interface components such as table logs, operational forms, filter bars, and status cards. These help staff interpret current pending issues and department-wise workloads easily.
+                </p>
+
+                <p>
+                    Users can submit new issue logs, update ticket statuses manually, and manage operational requests. This structured manual desk setup streamlines day-to-day operations and supports effective decision-making across plant departments.
+                </p>
+
+                <p>
+                    The project effectively combines clean design, structured manual automation, and dynamic data presentation to deliver a practical offline desk management tool. It can be further expanded with database storage and user authentication for broader enterprise usage.
+                </p>
+            </div>
+        </div>
+
+        <div class="page-footer">2 | Page</div>
+    </div>
+
+    <!-- ================= PAGE 3: INDEX ================= -->
+    <div class="page">
+        <div>
+            <div class="section-title">INDEX</div>
+
+            <div class="index-box">
+                <table class="index-table">
+                    <thead>
+                        <tr>
+                            <th class="sno">S.No.</th>
+                            <th class="title">Topic Description</th>
+                            <th class="page-no">Page No.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="sno">1.</td>
+                            <td class="title">Introduction</td>
+                            <td class="page-no">4</td>
+                        </tr>
+                        <tr>
+                            <td class="sno">2.</td>
+                            <td class="title">Objectives</td>
+                            <td class="page-no">5</td>
+                        </tr>
+                        <tr>
+                            <td class="sno">3.</td>
+                            <td class="title">Significance</td>
+                            <td class="page-no">6</td>
+                        </tr>
+                        <tr>
+                            <td class="sno">4.</td>
+                            <td class="title">Key Features</td>
+                            <td class="page-no">7</td>
+                        </tr>
+                        <tr>
+                            <td class="sno">5.</td>
+                            <td class="title">ER Diagram</td>
+                            <td class="page-no">8</td>
+                        </tr>
+                        <tr>
+                            <td class="sno">6.</td>
+                            <td class="title">Benefits</td>
+                            <td class="page-no">9</td>
+                        </tr>
+                        <tr>
+                            <td class="sno">7.</td>
+                            <td class="title">Implementation</td>
+                            <td class="page-no">10</td>
+                        </tr>
+                        <tr>
+                            <td class="sno">8.</td>
+                            <td class="title">Challenges</td>
+                            <td class="page-no">11</td>
+                        </tr>
+                        <tr>
+                            <td class="sno">9.</td>
+                            <td class="title">Screenshots & Output Demonstration</td>
+                            <td class="page-no">12 - 14</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="page-footer">3 | Page</div>
+    </div>
+
+    <!-- ================= PAGE 4: INTRODUCTION ================= -->
+    <div class="page">
+        <div>
+            <div class="section-title">1. INTRODUCTION</div>
+
+            <div class="content-text">
+                <p>
+                    In large industrial organizations like Hindalco Industries Limited, efficient communication and prompt resolution of internal technical operational issues are critical for maintaining smooth operations. Everyday plant operations involve multiple functional departments including IT, Electrical, Mechanical, and Civil Infrastructure.
+                </p>
+
+                <p>
+                    Traditionally, internal maintenance requests, machine faults, hardware glitches, and operational queries were reported manually through written logbooks, phone calls, or unorganized email conversations. This conventional approach often resulted in untracked tickets, delayed responses, lack of priority alignment, and difficulty in monitoring issue statuses across support personnel.
+                </p>
+
+                <p>
+                    To overcome these operational bottlenecks, the <strong>Hindalco Internal Helpdesk & Issue Reporting Portal</strong> was developed. It provides a web-based, centralized platform designed to systematically record, manage, and process internal workplace tickets.
+                </p>
+
+                <p>
+                    This system provides plant employees with an intuitive dashboard where they can submit detailed fault logs, assign severity levels, select target departments, and track resolution progress in real time. For administration and helpdesk teams, it delivers a structured desk interface to review incoming complaints, update ticket statuses, and analyze departmental workload distribution.
+                </p>
+            </div>
+        </div>
+
+        <div class="page-footer">4 | Page</div>
+    </div>
+
+    <!-- ================= PAGE 5: OBJECTIVES ================= -->
+    <div class="page">
+        <div>
+            <div class="section-title">2. OBJECTIVES</div>
+
+            <div class="content-text">
+                <p>
+                    The primary objective of developing the Hindalco Internal Helpdesk & Issue Reporting Portal is to digitalize internal issue management and transform manual desk operations into a structured web interface.
+                </p>
+
+                <p>The key objectives of this project are outlined below:</p>
+
+                <ul>
+                    <li><strong>Centralized Fault Tracking:</strong> To establish a single, unified internal web desk for logging IT, electrical, and mechanical maintenance requests across departments.</li>
+                    <li><strong>Standardized Reporting Workflow:</strong> To replace unorganized emails and physical registers with structured digital forms containing required fields like employee ID, department, issue type, and priority.</li>
+                    <li><strong>Real-Time Ticket Management:</strong> To enable support desk teams to update ticket status manually (e.g., Pending, In-Progress, Resolved) for efficient progress tracking.</li>
+                    <li><strong>Clear Visibility & Categorization:</strong> To provide intuitive dashboard elements like status summary cards, search bars, and department filters for quick operational insights.</li>
+                    <li><strong>Lightweight Offline Capability:</strong> To build a responsive, client-side web solution using HTML, CSS, and JavaScript that runs efficiently on local enterprise browsers without heavy server overhead.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="page-footer">5 | Page</div>
+    </div>
+
+    <!-- ================= PAGE 6: SIGNIFICANCE ================= -->
+    <div class="page">
+        <div>
+            <div class="section-title">3. SIGNIFICANCE</div>
+
+            <div class="content-text">
+                <p>
+                    This project plays a vital role in enhancing internal operational efficiency across plant departments by offering a centralized, structured system that tracks, organizes, and processes workplace technical issues using clear visual dashboard metrics.
+                </p>
+
+                <ul>
+                    <li><strong>Data-Driven Workplace Management:</strong> This project provides a structured digital approach to evaluating internal issue resolution, reducing human bias and delays common in traditional manual logbooks.</li>
+                    <li><strong>Empowers Plant Supervisors:</strong> It empowers department managers with real-time visibility into active operational tickets, pending maintenance tasks, and unresolved equipment faults, enabling informed decision-making.</li>
+                    <li><strong>Streamlined Workflow & Tracking:</strong> The built-in ticket management workflow allows systematic status tracking, helping forecast technician workloads and plan plant maintenance schedules effectively.</li>
+                    <li><strong>Visual Operational Metrics:</strong> Dashboard components and status summaries enhance understanding of department-wise ticket trends, highlighting frequent fault areas and operational bottlenecks.</li>
+                    <li><strong>Promotes Plant Transparency:</strong> Overall, the system promotes accountability, speeds up response times, and supports scalable enterprise desk management with minimal administrative effort.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="page-footer">6 | Page</div>
+    </div>
+
+    <!-- ================= PAGE 7: KEY FEATURES ================= -->
+    <div class="page">
+        <div>
+            <div class="section-title">4. KEY FEATURES</div>
+
+            <div class="content-text">
+                <ul>
+                    <li><strong>Automated Issue Logging & Ticket Generation:</strong> Captures internal complaint details using standardized fields including Employee ID, Department, Equipment Category, and Problem Description.</li>
+                    <li><strong>Status Lifecycle Management:</strong> Enables support teams to manually update and track ticket progression through clear stages (Pending, In-Progress, and Resolved).</li>
+                    <li><strong>Dynamic Record Submission:</strong> Supports real-time addition of new operational requests, instantly updating the issue dashboard without requiring a full page refresh.</li>
+                    <li><strong>Visual Dashboard & Summary Cards:</strong> Includes dynamic status counters, department filters, and issue logs to help supervisors explore maintenance trends and pending workloads at a glance.</li>
+                    <li><strong>Lightweight Offline Functionality:</strong> The entire system operates smoothly on client-side browsers using standard web scripts (HTML, CSS, JavaScript), requiring no continuous cloud connectivity.</li>
+                    <li><strong>Scalable and Adaptable Interface:</strong> Designed with clean modular code, making it simple to expand the system for larger plant facilities, additional departments, or database integration.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="page-footer">7 | Page</div>
+    </div>
+
+    <!-- ================= PAGE 8: ER DIAGRAM ================= -->
+    <div class="page">
+        <div>
+            <div class="section-title">5. ER DIAGRAM</div>
+
+            <div class="content-text">
+                <p>
+                    The Entity-Relationship (ER) Diagram illustrates the structural entities, key attributes, and operational cardinalities within the Hindalco Helpdesk & Issue Reporting Portal.
+                </p>
+
+                <div style="text-align: center; margin: 15px 0;">
+                    <svg width="100%" height="440" viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Times New Roman', serif;">
+                        
+                        <defs>
+                            <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+                                <feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.15"/>
+                            </filter>
+                        </defs>
+
+                        <!-- Entity 1: Employee -->
+                        <g filter="url(#shadow)">
+                            <rect x="170" y="10" width="260" height="45" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+                            <text x="300" y="38" text-anchor="middle" font-weight="bold" font-size="16" fill="#0f172a">EMPLOYEE / USER</text>
+                        </g>
+                        
+                        <!-- Entity 1 Attributes -->
+                        <g filter="url(#shadow)">
+                            <ellipse cx="140" cy="85" rx="50" ry="16" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+                            <text x="140" y="89" text-anchor="middle" font-size="11" font-weight="bold" text-decoration="underline">Emp_ID</text>
+                            
+                            <ellipse cx="300" cy="85" rx="45" ry="16" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+                            <text x="300" y="89" text-anchor="middle" font-size="11">Name</text>
+                            
+                            <ellipse cx="450" cy="85" rx="55" ry="16" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+                            <text x="450" y="89" text-anchor="middle" font-size="11">Department</text>
+                        </g>
+
+                        <!-- Lines for Entity 1 Attributes -->
+                        <line x1="220" y1="55" x2="160" y2="72" stroke="#64748b" stroke-width="1.5"/>
+                        <line x1="300" y1="55" x2="300" y2="69" stroke="#64748b" stroke-width="1.5"/>
+                        <line x1="380" y1="55" x2="420" y2="72" stroke="#64748b" stroke-width="1.5"/>
+
+                        <!-- Relationship 1: Raises -->
+                        <g filter="url(#shadow)">
+                            <polygon points="300,120 370,145 300,170 230,145" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+                            <text x="300" y="149" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">Raises (1:N)</text>
+                        </g>
+                        
+                        <!-- Connectors 1 -->
+                        <line x1="300" y1="101" x2="300" y2="120" stroke="#1e293b" stroke-width="2"/>
+                        <line x1="300" y1="170" x2="300" y2="195" stroke="#1e293b" stroke-width="2"/>
+                        
+                        <!-- Entity 2: Helpdesk Ticket -->
+                        <g filter="url(#shadow)">
+                            <rect x="160" y="195" width="280" height="50" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+                            <text x="300" y="226" text-anchor="middle" font-weight="bold" font-size="16" fill="#0f172a">HELPDESK TICKET</text>
+                        </g>
+
+                        <!-- Entity 2 Attributes -->
+                        <g filter="url(#shadow)">
+                            <ellipse cx="120" cy="275" rx="50" ry="16" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+                            <text x="120" y="279" text-anchor="middle" font-size="11" font-weight="bold" text-decoration="underline">Ticket_ID</text>
+                            
+                            <ellipse cx="240" cy="275" rx="45" ry="16" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+                            <text x="240" y="279" text-anchor="middle" font-size="11">Issue</text>
+                            
+                            <ellipse cx="360" cy="275" rx="45" ry="16" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+                            <text x="360" y="279" text-anchor="middle" font-size="11">Priority</text>
+
+                            <ellipse cx="480" cy="275" rx="45" ry="16" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+                            <text x="480" y="279" text-anchor="middle" font-size="11">Status</text>
+                        </g>
+
+                        <!-- Lines for Entity 2 Attributes -->
+                        <line x1="210" y1="245" x2="145" y2="262" stroke="#64748b" stroke-width="1.5"/>
+                        <line x1="270" y1="245" x2="250" y2="260" stroke="#64748b" stroke-width="1.5"/>
+                        <line x1="330" y1="245" x2="350" y2="260" stroke="#64748b" stroke-width="1.5"/>
+                        <line x1="390" y1="245" x2="455" y2="262" stroke="#64748b" stroke-width="1.5"/>
+
+                        <!-- Relationship 2: Assigned To -->
+                        <g filter="url(#shadow)">
+                            <polygon points="300,310 375,335 300,360 225,335" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+                            <text x="300" y="339" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">Assigned To (N:1)</text>
+                        </g>
+                        
+                        <!-- Connectors 2 -->
+                        <line x1="300" y1="291" x2="300" y2="310" stroke="#1e293b" stroke-width="2"/>
+                        <line x1="300" y1="360" x2="300" y2="380" stroke="#1e293b" stroke-width="2"/>
+                        
+                        <!-- Entity 3: Department -->
+                        <g filter="url(#shadow)">
+                            <rect x="150" y="380" width="300" height="48" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+                            <text x="300" y="410" text-anchor="middle" font-weight="bold" font-size="15" fill="#0f172a">DEPARTMENT (IT / Mech / Elec)</text>
+                        </g>
+                        
+                    </svg>
+                </div>
+
+                <p style="font-size: 13px; text-align: center; color: #444; font-style: italic;">
+                    Figure 5.1: Structured Entity-Relationship Architecture with Attributes
+                </p>
+            </div>
+        </div>
+
+        <div class="page-footer">8 | Page</div>
+    </div>
+
+    <!-- ================= PAGE 9: BENEFITS ================= -->
+    <div class="page">
+        <div>
+            <div class="section-title">6. BENEFITS</div>
+
+            <div class="content-text">
+                <ul>
+                    <li><strong>Improved Decision-Making:</strong> Plant managers can make better technician staffing and maintenance task allocation decisions using real-time department status insights.</li>
+                    <li><strong>Performance & Workload Tracking:</strong> Helpdesk status updates help supervisors anticipate pending backlog issues and guide technical support personnel effectively.</li>
+                    <li><strong>Time-Saving Analysis:</strong> Automated record updating and visual summary cards reduce manual paper register entries and provide instant operational oversight.</li>
+                    <li><strong>Objective & Fair Evaluation:</strong> Provides a transparent, standardized method to track issue turnaround time and maintenance progress based on clear logged data.</li>
+                    <li><strong>Scalable & Customizable:</strong> Easily adaptable to different plant units, manufacturing divisions, or expanded department criteria depending on enterprise needs.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="page-footer">9 | Page</div>
+    </div>
+
+    <!-- ================= PAGE 10: IMPLEMENTATION ================= -->
+    <div class="page">
+        <div>
+            <div class="section-title">7. IMPLEMENTATION</div>
+
+            <div class="content-text">
+                <ul>
+                    <li>The system begins by structuring an internal operational dataset containing critical ticket attributes: Employee ID, assigned department (IT, Mechanical, Electrical), issue priority, and resolution duration. Performance metrics are evaluated using a structured status lifecycle model.</li>
+                    
+                    <li>A client-side JavaScript logic engine processes incoming issue logs and updates desk metrics dynamically. This allows real-time calculation of pending vs. resolved tickets whenever new technical issues are logged by employees across plant departments.</li>
+                    
+                    <li>Users can submit new issue logs through a standardized input form, which automatically assigns ticket IDs, updates category summaries, and refreshes status cards. The interface presents operational trends through visual table listings and department-wise summary counters.</li>
+                    
+                    <li>The project is designed to operate completely offline as a lightweight web portal, requiring no complex database backend or continuous internet connection, making it highly secure, fast, and ideal for internal plant usage. It is implemented using standard core technologies: HTML5, CSS3, and JavaScript.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="page-footer">10 | Page</div>
+    </div>
+
+    <!-- ================= PAGE 11: CHALLENGES ================= -->
+    <div class="page">
+        <div>
+            <div class="section-title">8. CHALLENGES</div>
+
+            <div class="content-text">
+                <ul>
+                    <li>One of the primary challenges was designing a seamless manual ticket routing workflow that accurately categorizes issues across IT, Electrical, and Mechanical departments without causing operational confusion or data duplication.</li>
+                    
+                    <li>Managing state updates dynamically in a pure client-side environment without a persistent database required careful structured JavaScript array manipulation to prevent performance bottlenecks during frequent record updates.</li>
+                    
+                    <li>Maintaining real-time dashboard status counters while keeping the system entirely lightweight and offline presented architectural constraints. Ensuring cross-browser consistency across different plant workstation systems was also a key consideration.</li>
+                    
+                    <li>Visualizing department workloads and issue statuses clearly required thoughtful design of card elements, tables, and filter controls to ensure non-technical support staff can operate the desk effortlessly.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="page-footer">11 | Page</div>
+    </div>
+
+    <!-- ================= PAGE 12: SCREENSHOTS - PART 1 ================= -->
+    <div class="page">
+        <div>
+            <div class="section-title">9. SCREENSHOTS – Project</div>
+
+            <div class="screenshot-block">
+                <img src="project (1).png" alt="Employee Portal Login Screen">
+                <div class="screenshot-caption">Figure 9.1: Hindalco Employee Portal Authentication Screen</div>
+            </div>
+
+            <div class="screenshot-block">
+                <img src="project (2).png" alt="Issue Reporting Form Interface">
+                <div class="screenshot-caption">Figure 9.2: Internal Technical Issue Reporting Form</div>
+            </div>
+        </div>
+
+        <div class="page-footer">12 | Page</div>
+    </div>
+
+    <!-- ================= PAGE 13: SCREENSHOTS - PART 2 ================= -->
+    <div class="page">
+        <div>
+            <div class="section-title">9. SCREENSHOTS – Project (Contd.)</div>
+
+            <div class="screenshot-block">
+                <img src="project (3).png" alt="Reported Issues Table View">
+                <div class="screenshot-caption">Figure 9.3: Initial Reported Issues Log Structure</div>
+            </div>
+
+            <div class="screenshot-block">
+                <img src="project (4).png" alt="Ticket Confirmation Modal 1">
+                <div class="screenshot-caption">Figure 9.4: Ticket Generation Modal Confirmation (#HIN-101)</div>
+            </div>
+        </div>
+
+        <div class="page-footer">13 | Page</div>
+    </div>
+
+    <!-- ================= PAGE 14: SCREENSHOTS - PART 3 ================= -->
+    <div class="page">
+        <div>
+            <div class="section-title">9. SCREENSHOTS – Project (Contd.)</div>
+
+            <div class="screenshot-block">
+                <img src="project (5).png" alt="Active Pending Ticket Status">
+                <div class="screenshot-caption">Figure 9.5: Live Issue Dashboard View Showing Pending Ticket #HIN-101</div>
+            </div>
+
+            <div class="screenshot-block">
+                <img src="project (6).png" alt="Ticket Confirmation Modal 2">
+                <div class="screenshot-caption">Figure 9.6: Generation & Registration of Second Ticket (#HIN-102)</div>
+            </div>
+        </div>
+
+        <div class="page-footer">14 | Page</div>
+    </div>
+
+    <!-- ================= PAGE 15: SCREENSHOTS - PART 4 ================= -->
+    <div class="page">
+        <div>
+            <div class="section-title">9. SCREENSHOTS – Project (Contd.)</div>
+
+            <div class="screenshot-block" style="margin-top: 40px;">
+                <img src="project (7).png" alt="Multi-Department Issue Summary Table">
+                <div class="screenshot-caption">Figure 9.7: Final Multi-Department Issue Table showing IT and Electrical Logs</div>
+            </div>
+        </div>
+
+        <div class="page-footer">15 | Page</div>
+    </div>
+
+</body>
+</html>
